@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Internal Evidence Vault</title>
+</head>
+<body>
+    <div class="case-file" id="main-container">
+        <h2>CASE NO: 02-19-2026</h2>
+        <hr>
+        <p><strong>RE:</strong>The Potential End of Things As We Know Them</p>
+        
+        <div class="vault-login" id="input-area">
+            <label>Enter Discovery Key to Unlock Files:</label>
+            <input type="" id="evidenceKey" placeholder="e.g., The magic word" required>
+            <button onclick="checkEvidence()">SUBMIT EVIDENCE</button>
+            <p id="error-message" style="color: red; display: none; font-size: 12px; margin-top: 10px;">
+                ACCESS DENIED: Evidence inadmissible.
+            </p>
+        </div>
+        
+        <p class="footer-stamp">STRICTLY CONFIDENTIAL - ATTORNEY-CLIENT PRIVILEGE</p>
+    </div>
+
+    <script>
+        function checkEvidence() {
+            const userInput = document.getElementById('evidenceKey').value;
+            const container = document.getElementById('main-container');
+            
+            // SET YOUR SECRET WORD HERE
+            const correctKey = "PRINCESS"; 
+
+            if (userInput.toLowerCase() === correctKey.toLowerCase()) {
+                // The "Verdict" Reveal
+                container.innerHTML = `
+                    <h1 style="color: #2c3e50;">VERDICT: GUILTY</h1>
+                    <hr>
+                    <p style="font-size: 1.2em; line-height: 1.6;">
+                        Upon thorough review of the evidence, the court finds the defendant 
+                        guilty of being <strong>hard headed</strong>.
+                    </p>
+                    <p style="font-size: 1.1em; font-style: italic; margin-top: 20px;">
+                        "To be loved and to love is to feel the sun from both sides.
+                        Sorry i've been ragebaiting you lately.
+                                **xoxo**"
+                    </p>
+                    <div style="margin-top: 30px; border: 2px solid black; padding: 10px; display: inline-block;">
+                        CASE CLOSED
+                    </div>
+                `;
+            } else {
+                // Show error message
+                document.getElementById('error-message').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
